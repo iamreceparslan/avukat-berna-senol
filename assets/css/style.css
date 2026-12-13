@@ -595,3 +595,6 @@ a.stat__src:hover { text-decoration: underline; }
     box-shadow: 0 12px 28px -6px rgba(0,0,0,.38);
   }
 }
+
+/* gizlenen öğeler her zaman gizli kalsın (sihirbaz adımları, butonlar) */
+[hidden] { display: none !important; }
