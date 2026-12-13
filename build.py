@@ -442,7 +442,7 @@ def page(a):
       </div>
       <div class="topbar__links">
         <a href="tel:+{PHONE}">0507 496 13 89</a>
-        <a href="mailto:senolberna33@gmail.com">senolberna33@gmail.com</a>
+        <a href="https://www.instagram.com/bs.hukukk" target="_blank" rel="noopener">Instagram · @bs.hukukk</a>
       </div>
     </div>
   </div>
@@ -518,7 +518,7 @@ def page(a):
           <span class="contact__sla">İş günlerinde en kısa sürede dönüş yapılır</span>
           <ul class="contact__list">
             <li><span>Telefon &amp; WhatsApp</span><a href="tel:+{PHONE}">0507 496 13 89</a></li>
-            <li><span>E-posta</span><a href="mailto:senolberna33@gmail.com">senolberna33@gmail.com</a></li>
+            <li><span>Instagram</span><a href="https://www.instagram.com/bs.hukukk" target="_blank" rel="noopener">@bs.hukukk</a></li>
             <li><span>Konum</span>Ankara · Kızılay (Yüz yüze &amp; Online)</li>
             <li><span>Çalışma Saatleri</span>Pazartesi – Cuma · 09:00 – 18:00</li>
           </ul>
