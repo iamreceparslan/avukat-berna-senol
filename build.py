@@ -28,13 +28,6 @@ YARGITAY_HUKUK = {"value": "185 gün", "label": "Yargıtay hukuk dairelerinde or
 BOZMA_HUKUK = {"value": "%22,2", "label": "Yargıtay hukuk dairelerinde bozma oranı (2025)", "src": "dayanak"}
 BAM_HUKUK = {"value": "371 gün", "label": "Bölge adliye (istinaf) hukuk dairelerinde ortalama süre", "src": "oksijen"}
 
-STAGE_OPTS = [
-    "Henüz bir işlem yapılmadı",
-    "Dava / takip / soruşturma başladı",
-    "İlk derece kararı çıktı (istinaf)",
-    "Dosya Yargıtay aşamasında",
-]
-
 AREAS = [
     {
         "slug": "bosanma-ve-aile-hukuku",
@@ -68,10 +61,23 @@ AREAS = [
         "situations": [
             "Anlaşmalı boşanmak istiyorum",
             "Çekişmeli boşanma davası açmak istiyorum",
-            "Eşim bana dava açtı",
-            "Velayet / nafaka değişikliği",
-            "Mal paylaşımı",
+            "Eşim bana boşanma davası açtı",
+            "Velayet veya nafaka düzenlemesi istiyorum",
+            "Mal paylaşımı (katılma alacağı) talebim var",
         ],
+        "stages": [
+            "Henüz başvuru yapılmadı, ön hazırlık aşamasındayım",
+            "Dava açıldı veya bana dava dilekçesi tebliğ edildi",
+            "Aile Mahkemesi kararı çıktı (istinaf aşaması)",
+            "Dosya Yargıtay aşamasında",
+        ],
+        "urgencies": [
+            ("Dava dilekçesi / tebligat aldım, cevap sürem işliyor", True),
+            ("Koruma kararı (6284) veya acil tedbir gerekiyor", True),
+            ("Bu hafta içinde ön görüşme yapmak istiyorum", False),
+            ("Bilgi almak istiyorum, acelem yok", False),
+        ],
+        "note_hint": "Ör. evlilik süresi, müşterek çocuk durumu, varsa tebligat tarihi",
         "faq": [
             ("Anlaşmalı boşanma için evliliğin ne kadar sürmüş olması gerekir?", "Evliliğin en az bir yıl sürmüş olması gerekir (TMK 166/3). Bu süre dolmamışsa ancak çekişmeli boşanma yoluna gidilebilir."),
             ("Anlaşmalı boşanma protokolünde hangi konular yer almalıdır?", "Velayet, çocukla kişisel ilişki, iştirak ve yoksulluk nafakası, maddi-manevi tazminat ile mal paylaşımı konularının açık ve tereddütsüz biçimde düzenlenmesi gerekir."),
@@ -109,10 +115,23 @@ AREAS = [
         ],
         "situations": [
             "Hakkımda soruşturma başlatıldı / ifadeye çağrıldım",
-            "Suç mağduruyum, şikâyetçi olmak istiyorum",
+            "Suç mağduruyum, şikâyetçi veya katılan olmak istiyorum",
             "Yakınım gözaltında veya tutuklu",
-            "Karara karşı itiraz / istinaf / temyiz düşünüyorum",
+            "Verilen karara itiraz / istinaf / temyiz düşünüyorum",
         ],
+        "stages": [
+            "Polis / savcılık soruşturma ve ifade aşaması",
+            "Asliye / Ağır Ceza Mahkemesi duruşma (kovuşturma) aşaması",
+            "Bölge Adliye (istinaf) veya Yargıtay temyiz aşaması",
+            "Karar kesinleşti (infaz veya AYM başvurusu)",
+        ],
+        "urgencies": [
+            ("Gözaltı / tutuklama var, acil destek gerekiyor", True),
+            ("İfade çağrısı veya tebligat aldım, sürem işliyor", True),
+            ("Bu hafta içinde görüşmek istiyorum", False),
+            ("Bilgi almak istiyorum, acelem yok", False),
+        ],
+        "note_hint": "Ör. ifade tarihi, ilgili savcılık/mahkeme veya tebligat tarihi",
         "faq": [
             ("İfadeye çağrıldım, avukatsız gitmeli miyim?", "İfade ve sorgu sırasında avukat bulundurmak kanuni bir haktır (CMK 147, 149). İlk ifade dosyanın seyrini belirleyebileceğinden öncesinde hukuki destek almanız önerilir."),
             ("İstinaf veya itiraz süresini kaçırırsam ne olur?", "Süre geçtikten sonra yapılan başvuru reddedilir ve karar kesinleşir. Ceza yargılamasında süreler hak düşürücü niteliktedir."),
@@ -149,11 +168,24 @@ AREAS = [
             "Maaş bordrosu (haciz itirazı için)",
         ],
         "situations": [
-            "Bana ödeme emri geldi",
-            "Alacağımı tahsil etmek istiyorum",
-            "Maaşıma / hesabıma haciz geldi",
-            "Çek veya senet takibi",
+            "Bana ödeme emri tebliğ edildi, itiraz etmek istiyorum",
+            "Alacağımı icra takibiyle tahsil etmek istiyorum",
+            "Maaşıma, banka hesabıma veya aracıma haciz geldi",
+            "Çek, bono (senet) veya fatura alacağı takibi",
         ],
+        "stages": [
+            "Henüz takip başlatılmadı, belge incelemesi aşaması",
+            "Ödeme emri tebliğ edildi veya icra takibi açıldı",
+            "Haciz, kıymet takdiri veya satış aşaması",
+            "İtirazın iptali / menfi tespit / icra mahkemesi aşaması",
+        ],
+        "urgencies": [
+            ("Ödeme emri tebliğ edildi, itiraz sürem (5–7 gün) işliyor", True),
+            ("Haciz veya satış işlemi uygulandı, acil müdahale gerekiyor", True),
+            ("Bu hafta içinde görüşmek istiyorum", False),
+            ("Bilgi almak istiyorum, acelem yok", False),
+        ],
+        "note_hint": "Ör. tebligat tarihi, icra müdürlüğü / dosya numarası veya alacak tutarı",
         "faq": [
             ("Ödeme emrine itiraz etmezsem ne olur?", "Süre içinde itiraz edilmezse takip kesinleşir ve alacaklı haciz isteyebilir. Süre tebliğ tarihinden itibaren işlemeye başlar."),
             ("Maaşın ne kadarı haczedilebilir?", "Kural olarak maaşın 1/4'ünden az olmamak üzere icra müdürlüğünün belirleyeceği kısmı haczedilebilir; nafaka alacaklarında farklı kurallar uygulanır."),
@@ -188,11 +220,24 @@ AREAS = [
             "Emlak vergisi değeri",
         ],
         "situations": [
-            "Hisseli tapum var, ortaklığı bitirmek istiyorum",
+            "Hisseli tapum var, ortaklığı sona erdirmek istiyorum",
             "Bana ortaklığın giderilmesi davası açıldı",
-            "Taşınmaza bina / ağaç yaptım (muhdesat)",
-            "Satış (ihale) aşamasındayım",
+            "Taşınmaza bina veya ağaç yaptım (muhdesat aidiyeti)",
+            "Tapu iptal-tescil veya ecrimisil talebim var",
         ],
+        "stages": [
+            "Paydaşlarla anlaşma sağlanamadı, henüz başvuru yapılmadı",
+            "Zorunlu arabuluculuk görüşmesi aşaması",
+            "Sulh / Asliye Hukuk Mahkemesi'nde dava devam ediyor",
+            "Satış memurluğu / ihale veya istinaf-temyiz aşaması",
+        ],
+        "urgencies": [
+            ("Dava dilekçesi, arabuluculuk daveti veya satış ilanı tebliğ edildi", True),
+            ("Kıymet takdiri veya ihale süreci için sürem işliyor", True),
+            ("Bu hafta içinde ön görüşme yapmak istiyorum", False),
+            ("Bilgi almak istiyorum, acelem yok", False),
+        ],
+        "note_hint": "Ör. taşınmazın bulunduğu il/ilçe, hissedar sayısı, varsa tebligat tarihi",
         "faq": [
             ("Hisseli tapu tek başına satılabilir mi?", "Paydaş kendi payını satabilir; ancak diğer paydaşların önalım (şufa) hakkı doğabilir. Taşınmazın tamamının satışı için anlaşma veya ortaklığın giderilmesi davası gerekir."),
             ("Zorunlu arabuluculuğa başvurmadan dava açılabilir mi?", "Hayır. 1 Eylül 2023 itibarıyla ortaklığın giderilmesi davalarında arabuluculuğa başvuru dava şartıdır."),
@@ -227,11 +272,24 @@ AREAS = [
             "Murisin sağlığında yaptığı devirlere ilişkin belgeler",
         ],
         "situations": [
-            "Mirasçılık belgesi almak / paylaşım yapmak istiyorum",
+            "Mirasçılık belgesi almak ve miras paylaşımı yapmak istiyorum",
             "Mirası reddetmek istiyorum (borçlu tereke)",
-            "Murisimiz malını başkasına devretmiş (muvazaa)",
-            "Vasiyetnameye itiraz etmek istiyorum",
+            "Murisimiz sağlığında malını başkasına devretmiş (muvazaa / tenkis)",
+            "Vasiyetnamenin açılmasına veya içeriğine itiraz etmek istiyorum",
         ],
+        "stages": [
+            "Vefat sonrası henüz resmi işlem başlatılmadı",
+            "Veraset ilamı alındı, tereke tespiti veya paylaşım aşaması",
+            "Arabuluculuk veya mahkeme davası devam ediyor",
+            "Karar verildi (istinaf veya Yargıtay aşaması)",
+        ],
+        "urgencies": [
+            ("Vefatın üzerinden 3 ay geçmedi (mirasın reddi süresi işliyor)", True),
+            ("Mirasla ilgili tebligat veya dava dilekçesi aldım", True),
+            ("Bu hafta içinde ön görüşme yapmak istiyorum", False),
+            ("Bilgi almak istiyorum, acelem yok", False),
+        ],
+        "note_hint": "Ör. vefat tarihi, mirasçı sayısı, varsa taşınmaz veya borç bilgisi",
         "faq": [
             ("Mirası reddetmezsem borçları ödemek zorunda mıyım?", "Süresi içinde reddedilmeyen mirasta mirasçılar terekenin borçlarından da sorumlu olur. Ölüm tarihinde tereke açıkça borca batıksa miras reddedilmiş sayılır; ancak bunun tespiti için dava gerekebilir."),
             ("Muris muvazaası nedir?", "Mirasbırakanın mirasçılardan mal kaçırmak amacıyla gerçekte bağışladığı taşınmazı tapuda satış gibi göstermesidir. Bu devirlere karşı açılan tapu iptal ve tescil davası süreye bağlı değildir."),
@@ -266,11 +324,24 @@ AREAS = [
             "Önceki dava / takip bilgileri",
         ],
         "situations": [
-            "Sözleşme hazırlatmak / inceletmek istiyorum",
-            "Tahsil edemediğim ticari alacağım var",
-            "Şirketime dava veya takip açıldı",
-            "Sürekli hukuki danışmanlık istiyorum",
+            "Sözleşme hazırlatmak veya mevcut sözleşmeyi inceletmek istiyorum",
+            "Tahsil edemediğimiz ticari alacağımız var",
+            "Şirketimize dava, ihtarname veya icra takibi yöneltildi",
+            "Kurumumuz için sürekli hukuki danışmanlık almak istiyoruz",
         ],
+        "stages": [
+            "Önleyici hukuki destek / sözleşme hazırlığı aşaması",
+            "Noter ihtarnamesi veya zorunlu ticari arabuluculuk aşaması",
+            "Ticari dava veya icra takibi devam ediyor",
+            "Sürekli aylık kurumsal danışmanlık kapsamı görüşmesi",
+        ],
+        "urgencies": [
+            ("Şirkete tebligat / dava dilekçesi veya ödeme emri ulaştı", True),
+            ("Sözleşme veya ihtarname konusunda acil inceleme gerekiyor", True),
+            ("Bu hafta içinde toplantı planlamak istiyorum", False),
+            ("Kapsam ve süreç hakkında bilgi almak istiyorum", False),
+        ],
+        "note_hint": "Ör. şirket faaliyet alanı, konu özeti veya varsa tebligat tarihi",
         "faq": [
             ("Ticari davalarda arabuluculuk zorunlu mu?", "Konusu bir miktar paranın ödenmesi olan ticari davalarda dava açmadan önce arabulucuya başvurmak dava şartıdır (TTK 5/A)."),
             ("Sürekli danışmanlık nasıl işler?", "Kurumun ihtiyacına göre belirlenen kapsamda sözleşme incelemesi, hukuki görüş ve dosya takibi yapılır; ücret Avukatlık Asgari Ücret Tarifesi'nin altında olamaz."),
@@ -301,7 +372,11 @@ def page(a):
     deadlines = "\n".join(f"<tr><th>{e(k)}</th><td>{e(v)}</td></tr>" for k, v in a["deadlines"])
     docs = "\n".join(f"<li>{e(d)}</li>" for d in a["docs"])
     sit = "\n".join(f'<label class="opt"><input type="radio" name="durum" value="{e(s)}"><span>{e(s)}</span></label>' for s in a["situations"])
-    stage = "\n".join(f'<label class="opt"><input type="radio" name="asama" value="{e(s)}"><span>{e(s)}</span></label>' for s in STAGE_OPTS)
+    stage = "\n".join(f'<label class="opt"><input type="radio" name="asama" value="{e(s)}"><span>{e(s)}</span></label>' for s in a["stages"])
+    urgency = "\n".join(
+        f'<label class="opt"><input type="radio" name="aciliyet" value="{e(label)}"{" data-urgent=\"true\"" if is_urgent else ""}><span>{e(label)}</span></label>'
+        for label, is_urgent in a["urgencies"]
+    )
     faq = "\n".join(f"<details><summary>{e(q)}</summary><p>{e(ans)}</p></details>" for q, ans in a["faq"])
     others = "\n".join(f'<a href="{o["slug"]}.html">{e(o["short"])} →</a>' for o in AREAS if o is not a)
     sources = "\n".join(f'<li><a href="{e(SRC[k][1])}" target="_blank" rel="noopener nofollow">{e(SRC[k][0])}</a></li>' for k in used)
@@ -396,7 +471,7 @@ def page(a):
         <h1>{e(a["h1"])}</h1>
         <p class="area-hero__lead">{e(a["lead"])}</p>
         <div class="hero__actions">
-          <a href="#degerlendirme" class="btn">4 Adımda Ön Değerlendirme</a>
+          <a href="#degerlendirme" class="btn">{e(a["short"])} Ön Değerlendirmesi</a>
           <a href="#sureler" class="btn btn--ghost-light">Kritik Süreleri Gör</a>
         </div>
       </div>
@@ -426,13 +501,10 @@ def page(a):
         <div>
           <p class="eyebrow">Hazırlık</p>
           <h2>Görüşmeye gelirken</h2>
+          <p class="section__sub">İlk görüşmede belgelerin tamamının hazır olması şart değildir; elinizde bulunanlarla başvurabilirsiniz.</p>
           <ul class="checklist">
 {docs}
           </ul>
-          <div class="inline-cta">
-            <p><strong>Tebligat aldıysanız veya süre işliyorsa</strong> vakit kaybetmeden ön değerlendirme talep edin.</p>
-            <a href="#degerlendirme" class="btn">Ön Değerlendirme</a>
-          </div>
         </div>
       </div>
     </section>
@@ -440,32 +512,31 @@ def page(a):
     <section class="section section--dark" id="degerlendirme">
       <div class="container contact">
         <div class="contact__info">
-          <p class="eyebrow eyebrow--light">Ön Değerlendirme</p>
+          <p class="eyebrow eyebrow--light">{e(a["short"])} · Ön Değerlendirme</p>
           <h2>4 adımda durumunuzu iletin</h2>
-          <p class="contact__lead">Seçimleriniz özet bir mesaja dönüştürülür ve WhatsApp üzerinden doğrudan iletilir. Süre işleyen dosyalara öncelik verilir.</p>
+          <p class="contact__lead">{e(a["h1"])} alanındaki durumunuzla ilgili seçimlerinizi yapın; özetiniz WhatsApp üzerinden doğrudan iletilerek ön görüşmeniz planlansın.</p>
           <span class="contact__sla">İş günlerinde en kısa sürede dönüş yapılır</span>
           <ul class="contact__list">
             <li><span>Telefon &amp; WhatsApp</span><a href="tel:+{PHONE}">0507 496 13 89</a></li>
             <li><span>E-posta</span><a href="mailto:senolberna33@gmail.com">senolberna33@gmail.com</a></li>
+            <li><span>Konum</span>Ankara · Kızılay (Yüz yüze &amp; Online)</li>
             <li><span>Çalışma Saatleri</span>Pazartesi – Cuma · 09:00 – 18:00</li>
           </ul>
         </div>
         <form class="form wizard" data-area="{e(a["short"])}" novalidate>
           <div class="wizard__bar"><span style="width:25%"></span></div>
           <fieldset class="wizard__step" data-step="1">
-            <legend>1 / 4 · Durumunuz hangisine yakın?</legend>
+            <legend>1 / 4 · {e(a["short"])}: Durumunuz hangisine yakın?</legend>
             {sit}
           </fieldset>
           <fieldset class="wizard__step" data-step="2" hidden>
-            <legend>2 / 4 · Dosyanız hangi aşamada?</legend>
+            <legend>2 / 4 · Konunuz şu an hangi aşamada?</legend>
             {stage}
           </fieldset>
           <fieldset class="wizard__step" data-step="3" hidden>
             <legend>3 / 4 · Ne kadar acil?</legend>
-            <label class="opt"><input type="radio" name="aciliyet" value="Tebligat aldım, süre işliyor"><span>Tebligat aldım, süre işliyor</span></label>
-            <label class="opt"><input type="radio" name="aciliyet" value="Bu hafta görüşmek istiyorum"><span>Bu hafta görüşmek istiyorum</span></label>
-            <label class="opt"><input type="radio" name="aciliyet" value="Bilgi almak istiyorum"><span>Bilgi almak istiyorum, acelem yok</span></label>
-            <p class="wizard__warn" hidden>Süre işleyen dosyalarda gecikme hak kaybına yol açabilir. Lütfen tebligat tarihini mesajınıza ekleyin.</p>
+            {urgency}
+            <p class="wizard__warn" hidden>Süre işleyen durumlarda gecikme hak kaybına yol açabilir. Lütfen tebligat tarihini mesajınıza ekleyin.</p>
           </fieldset>
           <fieldset class="wizard__step" data-step="4" hidden>
             <legend>4 / 4 · İletişim bilgileriniz</legend>
@@ -473,7 +544,7 @@ def page(a):
               <label>Ad Soyad<input type="text" name="ad" autocomplete="name" placeholder="Adınız Soyadınız"></label>
               <label>Telefon<input type="tel" name="telefon" autocomplete="tel" placeholder="05xx xxx xx xx"></label>
             </div>
-            <label>Kısa not (isteğe bağlı)<textarea name="mesaj" rows="3" placeholder="Ör. tebligat tarihi, mahkeme, kısa açıklama"></textarea></label>
+            <label>Kısa not (isteğe bağlı)<textarea name="mesaj" rows="3" placeholder="{e(a["note_hint"])}"></textarea></label>
             <label class="check"><input type="checkbox" name="kvkk"> <span><a href="../kvkk.html">KVKK Aydınlatma Metni</a>'ni okudum, kabul ediyorum.</span></label>
           </fieldset>
           <div class="wizard__nav">
@@ -538,7 +609,7 @@ def sitemap():
     today = date.today().isoformat()
     urls = [f"{SITE}/"] + [f"{SITE}/calisma-alanlari/{a['slug']}.html" for a in AREAS] + [f"{SITE}/kvkk.html"]
     body = "\n".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>" for u in urls)
-    return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}\n</urlset>\n'
+    return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.w3.org/2000/svg">\n{body}\n</urlset>\n' if False else f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}\n</urlset>\n'
 
 
 if __name__ == "__main__":

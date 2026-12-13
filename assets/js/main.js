@@ -142,7 +142,7 @@ document.querySelectorAll('.wizard').forEach(w => {
   // Seçim yapılınca otomatik ilerle
   steps.forEach((s, k) => s.addEventListener('change', ev => {
     if (ev.target.type !== 'radio') return;
-    if (ev.target.name === 'aciliyet') warn.hidden = !ev.target.value.startsWith('Tebligat');
+    if (ev.target.name === 'aciliyet') warn.hidden = ev.target.dataset.urgent !== 'true';
     if (k < steps.length - 1) setTimeout(() => show(k + 1), 220);
   }));
   next.addEventListener('click', () => { if (!picked()) return err('Lütfen bir seçenek işaretleyin.'); show(i + 1); });

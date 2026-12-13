@@ -492,7 +492,7 @@ a.stat__src:hover { text-decoration: underline; }
 .deadlines tr:last-child th, .deadlines tr:last-child td { border-bottom: 0; }
 .deadlines th { font-weight: 600; color: var(--navy); width: 46%; }
 .deadlines td { color: var(--muted); }
-.checklist { margin-top: 14px; display: grid; gap: 10px; }
+.checklist { margin-top: 18px; display: grid; gap: 10px; }
 .checklist li { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 13px 16px 13px 44px; position: relative; font-size: .94rem; }
 .checklist li::before { content: "✓"; position: absolute; left: 16px; top: 12px; color: var(--gold); font-weight: 700; }
 
