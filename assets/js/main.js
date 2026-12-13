@@ -1,0 +1,164 @@
+const PHONE = '905074961389';
+const wa = text => window.open('https://wa.me/' + PHONE + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+
+// Mobil menü
+const toggle = document.querySelector('.nav-toggle');
+const nav = document.querySelector('.nav');
+if (toggle && nav) {
+  toggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }));
+}
+
+// Yıl
+const y = document.getElementById('year');
+if (y) y.textContent = new Date().getFullYear();
+
+// Ana sayfa: hızlı yönlendirme kartı -> ilgili alanın ön değerlendirme bölümüne gider
+const quick = document.getElementById('quick-form');
+if (quick) quick.addEventListener('submit', e => {
+  e.preventDefault();
+  const v = quick.querySelector('select').value;
+  if (v) location.href = 'calisma-alanlari/' + v + '.html#degerlendirme';
+});
+
+// Ana sayfa iletişim formu -> WhatsApp
+const form = document.getElementById('contact-form');
+if (form) form.addEventListener('submit', e => {
+  e.preventDefault();
+  const d = new FormData(form);
+  const msg = form.querySelector('.form__msg');
+  const ad = (d.get('ad') || '').trim(), tel = (d.get('telefon') || '').trim();
+  msg.className = 'form__msg';
+  if (!ad || !tel) { msg.textContent = 'Lütfen ad soyad ve telefon alanlarını doldurun.'; msg.classList.add('error'); return; }
+  if (!d.get('kvkk')) { msg.textContent = 'Devam etmek için KVKK metnini onaylayın.'; msg.classList.add('error'); return; }
+  wa(`Merhaba, web sitesi üzerinden ön görüşme talebi:\nAd Soyad: ${ad}\nTelefon: ${tel}\nKonu: ${d.get('konu')}\nMesaj: ${(d.get('mesaj') || '-').trim()}`);
+  msg.textContent = 'Talebiniz WhatsApp üzerinden iletilmek üzere hazırlandı. Teşekkürler!';
+  msg.classList.add('ok');
+  form.reset();
+});
+
+// Ana sayfa: Hukuki Bilgi Rehberi modal okuyucu
+const GUIDES = {
+  anlasmali: {
+    tag: 'Aile Hukuku · TMK 166/3',
+    title: 'Anlaşmalı Boşanmada Protokol Hazırlarken Nelere Dikkat Edilmeli?',
+    href: 'calisma-alanlari/bosanma-ve-aile-hukuku.html#degerlendirme',
+    cta: 'Aile Hukuku Ön Değerlendirmesi →',
+    body: `
+      <p>Türk Medeni Kanunu m. 166/3 uyarınca anlaşmalı boşanma yoluna gidebilmek için evliliğin en az bir yıl sürmüş olması ve eşlerin boşanmanın tüm mali ve çocuklara ilişkin sonuçlarında anlaşmış olması gerekir.</p>
+      <ul>
+        <li><strong>Velayet ve kişisel ilişki:</strong> Müşterek çocuk varsa velayetin kimde kalacağı ile diğer ebeveynin görüş gün ve saatleri açıkça yazılmalıdır.</li>
+        <li><strong>Nafaka ve tazminat:</strong> İştirak nafakası, yoksulluk nafakası ve maddi-manevi tazminat taleplerinin tutarları veya karşılıklı feragat beyanları net olmalıdır.</li>
+        <li><strong>Mal paylaşımı:</strong> Taşınmaz, araç veya banka birikimlerine ilişkin anlaşma maddeleri ileride yeni bir dava doğurmayacak şekilde düzenlenmelidir.</li>
+      </ul>
+      <p>Belirsiz veya eksik ifadeler içeren protokoller hakimin müdahalesine ya da kesinleşme sonrası yeni uyuşmazlıklara yol açabilir.</p>
+    `
+  },
+  izale: {
+    tag: 'Gayrimenkul · TMK 698',
+    title: 'Hisseli Tapuda Ortaklığın Giderilmesi ve Zorunlu Arabuluculuk',
+    href: 'calisma-alanlari/ortakligin-giderilmesi-izale-i-suyu.html#degerlendirme',
+    cta: 'İzale-i Şuyu Ön Değerlendirmesi →',
+    body: `
+      <p>Paylı veya elbirliği mülkiyetine konu bir taşınmazda paydaşlar anlaşarak satış veya paylaşım yapamıyorsa ortaklığın giderilmesi (izale-i şuyu) gündeme gelir.</p>
+      <ul>
+        <li><strong>Zorunlu arabuluculuk:</strong> 1 Eylül 2023 itibarıyla ortaklığın giderilmesi davası açılmadan önce arabuluculuğa başvurmak dava şartıdır.</li>
+        <li><strong>Muhdesat iddiası:</strong> Taşınmaz üzerinde belirli bir paydaş tarafından yapılmış bina, tesis veya dikilmiş ağaç varsa bunun tespiti ayrıca önem taşır.</li>
+        <li><strong>Paydaşların tamamı:</strong> Tüm tapu malikleri ve vefat etmiş paydaşların mirasçıları taraf olarak yer almalıdır.</li>
+      </ul>
+      <p>Hazırlık aşamasında tapu kaydı ve veraset belgelerinin eksiksiz incelenmesi hak kaybı yaşanmasını önler.</p>
+    `
+  },
+  icra: {
+    tag: 'İcra Hukuku · İİK 62, 168',
+    title: 'Ödeme Emri Tebliğ Edildiğinde Kritik Süreler',
+    href: 'calisma-alanlari/icra-ve-iflas-hukuku.html#degerlendirme',
+    cta: 'İcra Hukuku Ön Değerlendirmesi →',
+    body: `
+      <p>İcra dairesinden ödeme emri tebliğ alındığında sürenin başlangıcı tebligat tarihidir ve bu süreler hak düşürücü niteliktedir.</p>
+      <ul>
+        <li><strong>İlamsız takip (Genel haciz):</strong> Ödeme emrinin tebliğinden itibaren 7 gün içinde icra dairesine itiraz edilebilir.</li>
+        <li><strong>Kambiyo senedi (Çek / Bono):</strong> Ödeme emrine itiraz süresi tebliğden itibaren 5 gündür ve itiraz icra mahkemesine yapılır.</li>
+        <li><strong>Süre kaçırılırsa:</strong> Takip kesinleşir; maaş, banka hesabı, araç ve taşınmazlar üzerinde haciz işlemi uygulanabilir.</li>
+      </ul>
+      <p>Tebligat zarfı üzerindeki teslim tarihini mutlaka saklayarak gecikmeden hukuki değerlendirme almanız önemlidir.</p>
+    `
+  }
+};
+
+const modal = document.getElementById('guide-modal');
+if (modal) {
+  const mTag = document.getElementById('guide-modal-tag');
+  const mTitle = document.getElementById('guide-modal-title');
+  const mBody = document.getElementById('guide-modal-body');
+  const mCta = document.getElementById('guide-modal-cta');
+  const closeModal = () => modal.close();
+
+  document.querySelectorAll('[data-guide]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const g = GUIDES[btn.dataset.guide];
+      if (!g) return;
+      mTag.textContent = g.tag;
+      mTitle.textContent = g.title;
+      mBody.innerHTML = g.body;
+      mCta.href = g.href;
+      mCta.textContent = g.cta;
+      modal.showModal();
+    });
+  });
+
+  modal.querySelector('.guide-modal__close').addEventListener('click', closeModal);
+  modal.querySelector('.guide-modal__dismiss').addEventListener('click', closeModal);
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+}
+
+// Ön değerlendirme sihirbazı
+document.querySelectorAll('.wizard').forEach(w => {
+  const steps = [...w.querySelectorAll('.wizard__step')];
+  const bar = w.querySelector('.wizard__bar span');
+  const back = w.querySelector('.wizard__back'), next = w.querySelector('.wizard__next'), send = w.querySelector('.wizard__send');
+  const msg = w.querySelector('.form__msg');
+  const warn = w.querySelector('.wizard__warn');
+  let i = 0;
+
+  const show = n => {
+    i = n;
+    steps.forEach((s, k) => s.hidden = k !== i);
+    bar.style.width = ((i + 1) / steps.length * 100) + '%';
+    back.hidden = i === 0;
+    next.hidden = i === steps.length - 1;
+    send.hidden = i !== steps.length - 1;
+    msg.textContent = '';
+  };
+  const err = t => { msg.className = 'form__msg error'; msg.textContent = t; };
+  const picked = () => steps[i].querySelector('input[type=radio]:checked');
+
+  // Seçim yapılınca otomatik ilerle
+  steps.forEach((s, k) => s.addEventListener('change', ev => {
+    if (ev.target.type !== 'radio') return;
+    if (ev.target.name === 'aciliyet') warn.hidden = !ev.target.value.startsWith('Tebligat');
+    if (k < steps.length - 1) setTimeout(() => show(k + 1), 220);
+  }));
+  next.addEventListener('click', () => { if (!picked()) return err('Lütfen bir seçenek işaretleyin.'); show(i + 1); });
+  back.addEventListener('click', () => show(i - 1));
+
+  w.addEventListener('submit', e => {
+    e.preventDefault();
+    const d = new FormData(w);
+    const ad = (d.get('ad') || '').trim(), tel = (d.get('telefon') || '').trim();
+    if (!ad || !tel) return err('Lütfen ad soyad ve telefon alanlarını doldurun.');
+    if (!d.get('kvkk')) return err('Devam etmek için KVKK metnini onaylayın.');
+    wa(`Merhaba, web sitesi üzerinden ön değerlendirme talebi:\n` +
+       `Alan: ${w.dataset.area}\nDurum: ${d.get('durum')}\nAşama: ${d.get('asama')}\nAciliyet: ${d.get('aciliyet')}\n` +
+       `Ad Soyad: ${ad}\nTelefon: ${tel}\nNot: ${(d.get('mesaj') || '-').trim()}`);
+    w.reset(); show(0);
+    msg.className = 'form__msg ok';
+    msg.textContent = 'Talebiniz WhatsApp üzerinden iletilmek üzere hazırlandı. Teşekkürler!';
+  });
+});
