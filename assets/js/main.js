@@ -1,5 +1,7 @@
 const PHONE = '905074961389';
 const wa = text => window.open('https://wa.me/' + PHONE + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+// Türkiye telefon numarası: 05xx xxx xx xx (boşluk, tire, +90 kabul edilir)
+const validPhone = t => /^(\+?90|0)?5\d{9}$/.test(t.replace(/[\s\-()]/g, '')) || /^(\+?90|0)?[2-4]\d{9}$/.test(t.replace(/[\s\-()]/g, ''));
 
 // Mobil menü
 const toggle = document.querySelector('.nav-toggle');
@@ -36,6 +38,8 @@ if (form) form.addEventListener('submit', e => {
   const ad = (d.get('ad') || '').trim(), tel = (d.get('telefon') || '').trim();
   msg.className = 'form__msg';
   if (!ad || !tel) { msg.textContent = 'Lütfen ad soyad ve telefon alanlarını doldurun.'; msg.classList.add('error'); return; }
+  if (!validPhone(tel)) { msg.textContent = 'Lütfen geçerli bir telefon numarası girin (ör. 0532 123 45 67).'; msg.classList.add('error'); return; }
+  if (!d.get('konu')) { msg.textContent = 'Lütfen hukuki konuyu seçin.'; msg.classList.add('error'); return; }
   if (!d.get('kvkk')) { msg.textContent = 'Devam etmek için KVKK metnini onaylayın.'; msg.classList.add('error'); return; }
   wa(`Merhaba, web sitesi üzerinden ön görüşme talebi:\nAd Soyad: ${ad}\nTelefon: ${tel}\nKonu: ${d.get('konu')}\nMesaj: ${(d.get('mesaj') || '-').trim()}`);
   msg.textContent = 'Talebiniz WhatsApp üzerinden iletilmek üzere hazırlandı. Teşekkürler!';
@@ -88,6 +92,51 @@ const GUIDES = {
         <li><strong>Süre kaçırılırsa:</strong> Takip kesinleşir; maaş, banka hesabı, araç ve taşınmazlar üzerinde haciz işlemi uygulanabilir.</li>
       </ul>
       <p>Tebligat zarfı üzerindeki teslim tarihini mutlaka saklayarak gecikmeden hukuki değerlendirme almanız önemlidir.</p>
+    `
+  },
+  is: {
+    tag: 'İş Hukuku · İş K. 20',
+    title: 'İşten Çıkarıldıktan Sonra İlk 1 Ay Neden Önemli?',
+    href: 'calisma-alanlari/is-hukuku.html#degerlendirme',
+    cta: 'İş Hukuku Ön Değerlendirmesi →',
+    body: `
+      <p>İş sözleşmesi feshedilen işçi, feshin geçersizliğini ileri sürerek işe iade talep etmek istiyorsa öncelikle zorunlu arabuluculuğa başvurmalıdır.</p>
+      <ul>
+        <li><strong>1 aylık süre:</strong> Fesih bildiriminin tebliğinden itibaren 1 ay içinde arabulucuya başvurulmalıdır.</li>
+        <li><strong>2 haftalık dava süresi:</strong> Arabuluculukta anlaşma sağlanamazsa son tutanaktan itibaren 2 hafta içinde iş mahkemesinde dava açılabilir.</li>
+        <li><strong>Temel şartlar:</strong> İşyerinde en az 30 işçi çalışması, en az 6 aylık kıdem ve belirsiz süreli iş sözleşmesi aranır.</li>
+      </ul>
+      <p>Kıdem, ihbar, fazla mesai ve yıllık izin alacakları için de dava öncesi arabuluculuk zorunludur. Bu alacaklarda zamanaşımı süresi 5 yıldır.</p>
+    `
+  },
+  kira: {
+    tag: 'Kira Hukuku · TBK 315',
+    title: 'Kirayı Ödemeyen Kiracıya Karşı İzlenebilecek Yollar',
+    href: 'calisma-alanlari/kira-hukuku.html#degerlendirme',
+    cta: 'Kira Hukuku Ön Değerlendirmesi →',
+    body: `
+      <p>Kira bedelinin ödenmemesi, kiraya veren açısından hem alacak tahsili hem de tahliye imkânı doğurabilir.</p>
+      <ul>
+        <li><strong>Örnek 13 ödeme emri:</strong> Tahliye talepli icra takibinde kiracıya ödeme için 30 gün süre verilir. Ödeme yapılmazsa icra mahkemesinden tahliye istenebilir.</li>
+        <li><strong>İki haklı ihtar:</strong> Aynı kira yılı içinde kirayı ödemediği için iki kez haklı ihtara neden olan kiracıya karşı, süre sonunda tahliye davası açılabilir.</li>
+        <li><strong>Arabuluculuk:</strong> 1 Eylül 2023'ten itibaren kira uyuşmazlıklarında dava açmadan önce arabuluculuk zorunludur. İlamsız icra yoluyla tahliye bunun dışındadır.</li>
+      </ul>
+      <p>Kira sözleşmesi, ödeme dekontları ve ihtarnameler sürecin temel belgeleridir.</p>
+    `
+  },
+  sigorta: {
+    tag: 'Sigorta Hukuku · KTK 97',
+    title: 'Trafik Kazası Sonrası Araç Değer Kaybı Nasıl Talep Edilir?',
+    href: 'calisma-alanlari/sigorta-hukuku.html#degerlendirme',
+    cta: 'Sigorta Hukuku Ön Değerlendirmesi →',
+    body: `
+      <p>Trafik kazasında aracı hasar gören taraf, onarımdan sonra aracın piyasa değerinde oluşan düşüşü karşı tarafın zorunlu trafik sigortasından talep edebilir.</p>
+      <ul>
+        <li><strong>Yazılı başvuru:</strong> Dava açmadan veya Sigorta Tahkim Komisyonu'na gitmeden önce sigorta şirketine yazılı başvuru yapılması zorunludur (KTK 97).</li>
+        <li><strong>15 günlük süre:</strong> Şirket 15 gün içinde yanıt vermez veya talebi kısmen ya da tamamen reddederse tahkim veya dava yoluna gidilebilir.</li>
+        <li><strong>Belgeler:</strong> Kaza tespit tutanağı, ekspertiz raporu, onarım faturaları, ruhsat ve poliçe bilgileri hazırlanmalıdır.</li>
+      </ul>
+      <p>Trafik kazasından doğan tazminat talepleri, zararın ve sorumlunun öğrenilmesinden itibaren 2 yıl, her halde kaza tarihinden itibaren 10 yıl içinde zamanaşımına uğrar (KTK 109).</p>
     `
   }
 };
@@ -153,6 +202,7 @@ document.querySelectorAll('.wizard').forEach(w => {
     const d = new FormData(w);
     const ad = (d.get('ad') || '').trim(), tel = (d.get('telefon') || '').trim();
     if (!ad || !tel) return err('Lütfen ad soyad ve telefon alanlarını doldurun.');
+    if (!validPhone(tel)) return err('Lütfen geçerli bir telefon numarası girin (ör. 0532 123 45 67).');
     if (!d.get('kvkk')) return err('Devam etmek için KVKK metnini onaylayın.');
     wa(`Merhaba, web sitesi üzerinden ön değerlendirme talebi:\n` +
        `Alan: ${w.dataset.area}\nDurum: ${d.get('durum')}\nAşama: ${d.get('asama')}\nAciliyet: ${d.get('aciliyet')}\n` +

@@ -10,7 +10,8 @@ import os
 import html
 from datetime import date
 
-SITE = "https://www.bernasenol.av.tr"
+# Alan adı alınınca yalnızca bu satırı (ve index.html / robots.txt içindeki adresi) değiştirin.
+SITE = "https://iamreceparslan.github.io/avukat-berna-senol"
 PHONE = "905074961389"
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "calisma-alanlari")
@@ -537,6 +538,7 @@ def page(a):
     )
     faq = "\n".join(f"<details><summary>{e(q)}</summary><p>{e(ans)}</p></details>" for q, ans in a["faq"])
     others = "\n".join(f'<a href="{o["slug"]}.html">{e(o["short"])} →</a>' for o in AREAS if o is not a)
+    footer_areas = "\n".join(f'        <a href="{o["slug"]}.html">{e(o["short"])}</a>' for o in AREAS)
     sources = "\n".join(f'<li><a href="{e(SRC[k][1])}" target="_blank" rel="noopener nofollow">{e(SRC[k][0])}</a></li>' for k in used)
 
     schema = {
@@ -585,6 +587,10 @@ def page(a):
   <meta property="og:title" content="{e(a["title"])}">
   <meta property="og:description" content="{e(a["desc"])}">
   <meta property="og:url" content="{url}">
+  <meta property="og:image" content="{SITE}/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -592,6 +598,7 @@ def page(a):
   <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head>
 <body class="area-page">
+  <a class="skip" href="#degerlendirme">Ön değerlendirmeye geç</a>
   <div class="topbar">
     <div class="container topbar__inner">
       <div class="topbar__meta">
@@ -711,6 +718,7 @@ def page(a):
             <button type="submit" class="btn wizard__send" hidden>WhatsApp ile Gönder</button>
           </div>
           <p class="form__msg" role="status" aria-live="polite"></p>
+          <p class="form__alt">Form doldurmak istemiyor musunuz? <a href="tel:+{PHONE}">0507 496 13 89</a> numarasını arayın.</p>
         </form>
       </div>
     </section>
@@ -748,6 +756,9 @@ def page(a):
         <p>Ankara · Kızılay</p>
         <p class="footer__links"><a href="../kvkk.html">KVKK Aydınlatma Metni</a></p>
       </div>
+      <nav class="footer__areas" aria-label="Çalışma alanları">
+{footer_areas}
+      </nav>
       <p class="footer__legal">Bu sayfadaki bilgiler genel bilgilendirme amaçlıdır; hukuki görüş veya reklam niteliği taşımaz. Mevzuat ve süreler değişebilir; somut uyuşmazlıklar için bir avukattan görüş alınız. Son güncelleme: {date.today().strftime("%d.%m.%Y")}</p>
       <p class="footer__copy">© <span id="year">{date.today().year}</span> Av. Berna Şenol</p>
     </div>
@@ -765,9 +776,9 @@ def page(a):
 
 def sitemap():
     today = date.today().isoformat()
-    urls = [f"{SITE}/"] + [f"{SITE}/calisma-alanlari/{a['slug']}.html" for a in AREAS] + [f"{SITE}/kvkk.html"]
+    urls = [f"{SITE}/"] + [f"{SITE}/calisma-alanlari/{a['slug']}.html" for a in AREAS]
     body = "\n".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>" for u in urls)
-    return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.w3.org/2000/svg">\n{body}\n</urlset>\n' if False else f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}\n</urlset>\n'
+    return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}\n</urlset>\n'
 
 
 if __name__ == "__main__":
