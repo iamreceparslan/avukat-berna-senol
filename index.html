@@ -108,6 +108,7 @@
   </script>
 </head>
 <body>
+  <div class="progress" aria-hidden="true"><span></span></div>
   <a class="skip" href="#iletisim">İletişim formuna geç</a>
 
   <!-- ===== Üst Bilgi Şeridi ===== -->
@@ -162,7 +163,7 @@
             <li><strong>Yüz Yüze &amp; Online</strong><span>Ankara ve Türkiye geneli görüşme</span></li>
           </ul>
         </div>
-        <div class="hero__visual" aria-hidden="true"><canvas id="scene3d"></canvas></div>
+        <div class="hero__visual" aria-hidden="true"><canvas data-scene="scales"></canvas></div>
       </div>
     </section>
 
@@ -232,6 +233,14 @@
       </div>
     </section>
 
+    <!-- ===== Kayan alan şeridi ===== -->
+    <section class="ribbon" aria-label="Çalışma alanları">
+      <div class="ribbon__track">
+        <div class="ribbon__group"><a href="calisma-alanlari/bosanma-ve-aile-hukuku.html">Aile Hukuku &amp; Boşanma</a><i aria-hidden="true">§</i><a href="calisma-alanlari/is-hukuku.html">İş Hukuku</a><i aria-hidden="true">§</i><a href="calisma-alanlari/sigorta-hukuku.html">Sigorta Hukuku</a><i aria-hidden="true">§</i><a href="calisma-alanlari/kira-hukuku.html">Kira Hukuku</a><i aria-hidden="true">§</i><a href="calisma-alanlari/ceza-hukuku.html">Ceza Hukuku</a><i aria-hidden="true">§</i><a href="calisma-alanlari/icra-ve-iflas-hukuku.html">İcra ve İflas Hukuku</a><i aria-hidden="true">§</i><a href="calisma-alanlari/miras-hukuku.html">Miras Hukuku</a><i aria-hidden="true">§</i><a href="calisma-alanlari/ortakligin-giderilmesi-izale-i-suyu.html">İzale-i Şuyu &amp; Gayrimenkul</a><i aria-hidden="true">§</i><a href="calisma-alanlari/kurumsal-hukuki-danismanlik.html">Kurum Danışmanlığı</a><i aria-hidden="true">§</i></div>
+        <div class="ribbon__group" aria-hidden="true"><a tabindex="-1" href="calisma-alanlari/bosanma-ve-aile-hukuku.html">Aile Hukuku &amp; Boşanma</a><i aria-hidden="true">§</i><a tabindex="-1" href="calisma-alanlari/is-hukuku.html">İş Hukuku</a><i aria-hidden="true">§</i><a tabindex="-1" href="calisma-alanlari/sigorta-hukuku.html">Sigorta Hukuku</a><i aria-hidden="true">§</i><a tabindex="-1" href="calisma-alanlari/kira-hukuku.html">Kira Hukuku</a><i aria-hidden="true">§</i><a tabindex="-1" href="calisma-alanlari/ceza-hukuku.html">Ceza Hukuku</a><i aria-hidden="true">§</i><a tabindex="-1" href="calisma-alanlari/icra-ve-iflas-hukuku.html">İcra ve İflas Hukuku</a><i aria-hidden="true">§</i><a tabindex="-1" href="calisma-alanlari/miras-hukuku.html">Miras Hukuku</a><i aria-hidden="true">§</i><a tabindex="-1" href="calisma-alanlari/ortakligin-giderilmesi-izale-i-suyu.html">İzale-i Şuyu &amp; Gayrimenkul</a><i aria-hidden="true">§</i><a tabindex="-1" href="calisma-alanlari/kurumsal-hukuki-danismanlik.html">Kurum Danışmanlığı</a><i aria-hidden="true">§</i></div>
+      </div>
+    </section>
+
     <!-- ===== Çalışma Yaklaşımımız ===== -->
     <section class="section" id="yaklasimimiz">
       <div class="container approach">
@@ -247,6 +256,10 @@
         </div>
 
         <div class="pillars">
+          <figure class="gavel-panel" aria-hidden="true">
+            <div class="hero__visual gavel-panel__visual"><canvas data-scene="gavel"></canvas></div>
+            <figcaption><span>Her dosyada</span>süreleri takip eden, gerekçeli ve düzenli bir hukuki süreç</figcaption>
+          </figure>
           <article class="pillar">
             <span class="pillar__num">01</span>
             <h3>Somut Durum &amp; Risk Analizi</h3>

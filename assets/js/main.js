@@ -236,3 +236,67 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(pr
     });
   });
 }
+
+// ---------- Okuma ilerleme çubuğu + kaydırınca küçülen başlık ----------
+(() => {
+  const bar = document.querySelector('.progress span');
+  const header = document.querySelector('.header');
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    if (bar) bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+    if (header) header.classList.toggle('is-scrolled', scrollY > 40);
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+})();
+
+const calmMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- Kaydırınca beliren öğeler ----------
+if (!calmMotion && 'IntersectionObserver' in window) {
+  const sel = '.section__head, .card, .post, .pillar, .gavel-panel, .stat, .trust-item, .faq details, .checklist li, .deadlines tr, .contact__info, .form, .approach__sticky > *, .others, .sources';
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    el.classList.add('rv-in');
+    io.unobserve(el);
+    // Animasyon bitince geçişleri temizle: kartların hover/tilt tepkisi hızlı kalsın
+    setTimeout(() => { el.classList.remove('rv', 'rv-in'); el.style.transitionDelay = ''; }, 1400);
+  }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+
+  const groups = new Map();
+  document.querySelectorAll(sel).forEach(el => {
+    if (el.getBoundingClientRect().top < innerHeight * 0.92) return; // ilk ekranda görünenleri gizleme
+    const i = groups.get(el.parentElement) || 0;
+    groups.set(el.parentElement, i + 1);
+    el.style.transitionDelay = `${Math.min(i, 6) * 80}ms`;
+    el.classList.add('rv');
+    io.observe(el);
+  });
+}
+
+// ---------- Rakamların sayarak gelmesi (alan sayfaları) ----------
+(() => {
+  const stats = document.querySelectorAll('.stat strong');
+  if (!stats.length || calmMotion || !('IntersectionObserver' in window)) return;
+  const fmt = (n, dec) => n.toLocaleString('tr-TR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    io.unobserve(e.target);
+    const el = e.target, text = el.textContent.trim();
+    const m = text.match(/^(%?)(\d{1,3}(?:\.\d{3})*|\d+)(?:,(\d+))?(.*)$/);
+    if (!m || /\d/.test(m[4])) return; // "1 Eylül 2023" gibi metinlere dokunma
+    const [, pre, intPart, decPart = '', post] = m;
+    const target = parseFloat(intPart.replace(/\./g, '') + (decPart ? '.' + decPart : ''));
+    const dec = decPart.length, start = performance.now(), dur = 1400;
+    const step = now => {
+      const k = Math.min(1, (now - start) / dur), eased = 1 - Math.pow(1 - k, 3);
+      el.textContent = pre + fmt(target * eased, dec) + post;
+      if (k < 1) requestAnimationFrame(step); else el.textContent = text;
+    };
+    requestAnimationFrame(step);
+  }), { threshold: 0.6 });
+  stats.forEach(s => io.observe(s));
+})();

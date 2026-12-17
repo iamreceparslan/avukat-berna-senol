@@ -700,3 +700,113 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   .nav { gap: 18px; font-size: .88rem; }
   .nav a { white-space: nowrap; }
 }
+
+/* ===================================================================
+   Görsel zenginleştirme katmanı
+   =================================================================== */
+
+/* Okuma ilerleme çubuğu */
+.progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 120; pointer-events: none; }
+.progress span { display: block; height: 100%; width: 100%; transform-origin: 0 50%; transform: scaleX(0);
+  background: linear-gradient(90deg, #8a6a35, #e2c27f 55%, #f5e3b8); box-shadow: 0 0 12px rgba(226,194,127,.6); }
+
+/* Kaydırınca küçülen başlık */
+.header { transition: box-shadow .3s ease, background .3s ease; }
+.header__inner { transition: height .3s ease; }
+.header.is-scrolled { box-shadow: 0 12px 30px -18px rgba(15,28,48,.35); background: rgba(255,255,255,.97); }
+.header.is-scrolled .header__inner { height: 66px; }
+.logo__mark { transition: transform .4s ease, box-shadow .4s ease; }
+.logo:hover .logo__mark { transform: rotate(-6deg) scale(1.05); box-shadow: 0 8px 20px -8px rgba(176,136,76,.7); }
+
+/* Altın vurgulu düğme parıltısı */
+.btn:not(.btn--ghost):not(.btn--ghost-light):not(.btn--navy) {
+  background-image: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.35) 45%, transparent 60%);
+  background-size: 250% 100%; background-position: 130% 0; background-repeat: no-repeat;
+  background-color: var(--gold);
+}
+.btn:not(.btn--ghost):not(.btn--ghost-light):not(.btn--navy):hover { background-position: -40% 0; transition: background-position .8s ease, transform .22s ease, box-shadow .22s ease; }
+
+/* Kayan alan şeridi */
+.ribbon { background: linear-gradient(90deg, #0b1627, #13243e 50%, #0b1627); border-block: 1px solid rgba(176,136,76,.25); overflow: hidden; padding: 18px 0; position: relative; }
+.ribbon::before, .ribbon::after { content: ""; position: absolute; top: 0; bottom: 0; width: 120px; z-index: 1; pointer-events: none; }
+.ribbon::before { left: 0; background: linear-gradient(90deg, #0b1627, transparent); }
+.ribbon::after { right: 0; background: linear-gradient(-90deg, #0b1627, transparent); }
+.ribbon__track { display: flex; width: max-content; animation: ribbon 46s linear infinite; }
+.ribbon:hover .ribbon__track { animation-play-state: paused; }
+.ribbon__group { display: flex; align-items: center; gap: 30px; padding-right: 30px; }
+.ribbon a { font-family: var(--serif); font-style: italic; font-size: 1.55rem; font-weight: 600; white-space: nowrap;
+  background: linear-gradient(180deg, #f3dfb2, #c99c55); -webkit-background-clip: text; background-clip: text; color: transparent; transition: opacity .2s; }
+.ribbon a:hover { opacity: .75; }
+.ribbon i { font-style: normal; font-family: var(--serif); color: rgba(226,194,127,.45); font-size: 1.2rem; }
+@keyframes ribbon { to { transform: translateX(-50%); } }
+
+/* 3D tokmak paneli (Yaklaşımımız) */
+.gavel-panel { grid-column: 1 / -1; margin: 0; position: relative; border-radius: 20px; overflow: hidden;
+  background: radial-gradient(ellipse at 40% 70%, rgba(176,136,76,.25), transparent 55%), linear-gradient(150deg, #13243e, #0a1424);
+  border: 1px solid rgba(176,136,76,.25); box-shadow: var(--shadow-md); }
+.gavel-panel__visual { aspect-ratio: 16 / 9; max-height: 340px; }
+.gavel-panel__visual::before { font-size: 9rem; }
+.gavel-panel figcaption { position: absolute; left: 24px; top: 22px; max-width: 230px; color: #d7e0ec; font-size: .9rem; line-height: 1.45; z-index: 1; }
+.gavel-panel figcaption span { display: block; font-family: var(--serif); font-size: 1.5rem; color: #e2c27f; font-style: italic; margin-bottom: 2px; }
+
+/* Bölüm filigranları */
+.section--tint, #yaklasimimiz { position: relative; overflow: hidden; }
+.section--tint::before, #yaklasimimiz::before {
+  content: "§"; position: absolute; font-family: var(--serif); line-height: 1; pointer-events: none;
+  font-size: 34rem; color: rgba(176,136,76,.055); right: -4rem; top: -6rem;
+}
+#yaklasimimiz::before { left: -6rem; right: auto; top: auto; bottom: -10rem; }
+.section--tint > .container, #yaklasimimiz > .container { position: relative; }
+.eyebrow::before { background: linear-gradient(90deg, transparent, currentColor); width: 30px; }
+
+/* Koyu iletişim bölümü: ışık ve ızgara */
+.section--dark { position: relative; overflow: hidden; }
+.section--dark::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle at 15% 20%, rgba(176,136,76,.18), transparent 40%), radial-gradient(circle at 90% 90%, rgba(80,110,170,.15), transparent 45%); }
+.section--dark::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+  background-size: 64px 64px; -webkit-mask-image: linear-gradient(180deg, #000, transparent 80%); mask-image: linear-gradient(180deg, #000, transparent 80%); }
+.section--dark > .container { position: relative; z-index: 1; }
+.form { position: relative; }
+.form::before { content: ""; position: absolute; inset: -1px; border-radius: 19px; padding: 1px; pointer-events: none;
+  background: linear-gradient(140deg, rgba(226,194,127,.9), transparent 35%, transparent 65%, rgba(226,194,127,.6));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+
+/* Kartlar: altın ikon, üst çizgi, ışıltılı kenar */
+.card, .post, .pillar, .stat { overflow: hidden; }
+.card::before, .post::before, .pillar::before {
+  content: ""; position: absolute; top: 0; left: 0; height: 3px; width: 100%; transform: scaleX(0); transform-origin: 0 50%;
+  background: linear-gradient(90deg, #8a6a35, #e2c27f, #8a6a35); transition: transform .5s cubic-bezier(.2,.8,.2,1);
+}
+.card:hover::before, .post:hover::before, .pillar:hover::before { transform: scaleX(1); }
+.card:hover, .post:hover, .pillar:hover { box-shadow: 0 26px 50px -24px rgba(15,28,48,.35), 0 0 0 1px rgba(176,136,76,.45); }
+.card__icon { background: linear-gradient(145deg, #1d3357, #0f1c30); box-shadow: inset 0 0 0 1px rgba(226,194,127,.28), 0 10px 22px -12px rgba(15,28,48,.6); transition: background .35s ease, transform .35s ease; }
+.card:hover .card__icon { background: linear-gradient(145deg, #e2c27f, #a9823f); transform: translateZ(30px) rotate(-4deg); }
+.card:hover .card__icon svg { stroke: #0f1c30; }
+.card__num { font-size: 2.1rem; transition: color .3s, transform .3s; }
+.card:hover .card__num { transform: translateZ(20px); }
+.card h3, .post h3 { transition: color .25s; }
+.card:hover h3, .post:hover h3 { color: #7b5a26; }
+.pillar__num { background: linear-gradient(180deg, #e2c27f, #9a7436); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: 2.1rem; }
+.trust-item__icon { transition: transform .3s ease, background .3s ease, color .3s ease; }
+.trust-item:hover .trust-item__icon { background: var(--navy); color: #e2c27f; transform: translateY(-2px) rotate(-5deg); }
+.stat strong { background: linear-gradient(180deg, #13243e, #3a5580); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Kaydırınca beliren öğeler (yalnızca JS varken ve ekran dışındakiler) */
+.rv { opacity: 0; transform: translateY(28px) scale(.985); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
+.rv.rv-in { opacity: 1; transform: none; }
+
+@media (max-width: 760px) {
+  .ribbon { padding: 14px 0; }
+  .ribbon a { font-size: 1.25rem; }
+  .gavel-panel__visual { aspect-ratio: 4 / 3; }
+  .gavel-panel figcaption { left: 18px; top: 16px; font-size: .82rem; max-width: 190px; }
+  .section--tint::before, #yaklasimimiz::before { font-size: 20rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ribbon__track { animation: none; }
+  .rv { opacity: 1; transform: none; }
+}
+@media (max-width: 760px) {
+  .gavel-panel figcaption { position: static; max-width: none; padding: 0 20px 20px; margin-top: -8px; }
+}

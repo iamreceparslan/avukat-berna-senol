@@ -600,6 +600,7 @@ def page(a):
   <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head>
 <body class="area-page">
+  <div class="progress" aria-hidden="true"><span></span></div>
   <a class="skip" href="#degerlendirme">Ön değerlendirmeye geç</a>
   <div class="topbar">
     <div class="container topbar__inner">
@@ -632,7 +633,7 @@ def page(a):
 
   <main>
     <section class="area-hero">
-      <div class="hero__visual area-hero__visual" aria-hidden="true"><canvas id="scene3d"></canvas></div>
+      <div class="hero__visual area-hero__visual" aria-hidden="true"><canvas data-scene="scales"></canvas></div>
       <div class="container">
         <nav class="crumbs" aria-label="Sayfa yolu"><a href="../index.html">Ana Sayfa</a> / <a href="../index.html#calisma-alanlari">Çalışma Alanları</a> / <span>{e(a["short"])}</span></nav>
         <p class="eyebrow eyebrow--light">Çalışma Alanı</p>
