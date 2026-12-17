@@ -595,6 +595,8 @@ def page(a):
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="importmap">{{"imports":{{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}}}</script>
+  <script type="module" src="../assets/js/scene3d.js"></script>
   <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head>
 <body class="area-page">
@@ -630,6 +632,7 @@ def page(a):
 
   <main>
     <section class="area-hero">
+      <div class="hero__visual area-hero__visual" aria-hidden="true"><canvas id="scene3d"></canvas></div>
       <div class="container">
         <nav class="crumbs" aria-label="Sayfa yolu"><a href="../index.html">Ana Sayfa</a> / <a href="../index.html#calisma-alanlari">Çalışma Alanları</a> / <span>{e(a["short"])}</span></nav>
         <p class="eyebrow eyebrow--light">Çalışma Alanı</p>

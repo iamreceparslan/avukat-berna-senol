@@ -212,3 +212,27 @@ document.querySelectorAll('.wizard').forEach(w => {
     msg.textContent = 'Talebiniz WhatsApp üzerinden iletilmek üzere hazırlandı. Teşekkürler!';
   });
 });
+
+// 3D eğilme (tilt) efekti: yalnızca fareli cihazlarda ve hareket azaltma kapalıyken
+if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('.card, .post, .pillar, .stat').forEach(el => {
+    el.classList.add('tilt');
+    let frame = 0;
+    el.addEventListener('pointermove', e => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        el.style.transition = 'transform .08s linear, box-shadow .24s ease, border-color .24s ease';
+        el.style.transform = `perspective(900px) rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 9).toFixed(2)}deg) translateY(-4px)`;
+        el.style.setProperty('--mx', ((x + 0.5) * 100).toFixed(1) + '%');
+        el.style.setProperty('--my', ((y + 0.5) * 100).toFixed(1) + '%');
+      });
+    });
+    el.addEventListener('pointerleave', () => {
+      cancelAnimationFrame(frame);
+      el.style.transition = '';
+      el.style.transform = '';
+    });
+  });
+}

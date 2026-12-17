@@ -30,6 +30,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="assets/css/style.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+  <script type="module" src="assets/js/scene3d.js"></script>
 
   <!-- ===== Yapılandırılmış Veri (Google zengin sonuçlar) ===== -->
   <script type="application/ld+json">
@@ -144,15 +146,15 @@
 
   <main>
     <!-- ===== Hero ===== -->
-    <section class="hero">
+    <section class="hero hero--3d">
       <div class="container hero__inner">
         <div class="hero__text">
-          <p class="eyebrow">Ankara · Kızılay Hukuk Bürosu</p>
+          <p class="eyebrow eyebrow--light">Ankara · Kızılay Hukuk Bürosu</p>
           <h1>Hukuki sorunlarınızda<br><em>net strateji</em> ve şeffaf takip</h1>
           <p class="hero__lead">Aile ve boşanma, iş hukuku, sigorta hukuku, kira uyuşmazlıkları, ceza, icra-iflas, gayrimenkul ve miras hukukunda; hak kaybını önlemeye odaklı, düzenli bilgilendirme esasına dayalı hukuki danışmanlık.</p>
           <div class="hero__actions">
             <a href="#iletisim" class="btn">Ön Görüşme Planla</a>
-            <a href="https://wa.me/905074961389" class="btn btn--ghost" target="_blank" rel="noopener">WhatsApp ile Yazın</a>
+            <a href="https://wa.me/905074961389" class="btn btn--ghost-light" target="_blank" rel="noopener">WhatsApp ile Yazın</a>
           </div>
           <ul class="hero__facts">
             <li><strong>9 Çalışma Alanı</strong><span>Bireysel ve kurumsal hukuki destek</span></li>
@@ -160,32 +162,33 @@
             <li><strong>Yüz Yüze &amp; Online</strong><span>Ankara ve Türkiye geneli görüşme</span></li>
           </ul>
         </div>
-
-        <form class="quick" id="quick-form" aria-label="Hızlı ön değerlendirme seçimi">
-          <span class="quick__badge">Hızlı Yönlendirme</span>
-          <h2>Hangi konuda destek arıyorsunuz?</h2>
-          <p>Konunuzu seçin; güncel verileri, kaçırılmaması gereken hak düşürücü süreleri görün ve 4 adımda ön değerlendirme talebi oluşturun.</p>
-          <select required aria-label="Hukuki konu seçin">
-            <option value="">Konu seçin…</option>
-            <option value="bosanma-ve-aile-hukuku">Boşanma / Velayet / Nafaka</option>
-            <option value="ceza-hukuku">Ceza Soruşturması / Kovuşturma</option>
-            <option value="icra-ve-iflas-hukuku">İcra Takibi / Haciz / Ödeme Emri</option>
-            <option value="ortakligin-giderilmesi-izale-i-suyu">Hisseli Tapu / İzale-i Şuyu</option>
-            <option value="miras-hukuku">Miras / Veraset / Mirasın Reddi</option>
-            <option value="kurumsal-hukuki-danismanlik">Şirket / Sözleşme / Ticari Alacak</option>
-            <option value="sigorta-hukuku">Sigorta / Trafik Kazası / Değer Kaybı</option>
-            <option value="is-hukuku">İş Hukuku / Kıdem · İhbar · İşe İade</option>
-            <option value="kira-hukuku">Kira / Tahliye / Kira Tespiti</option>
-          </select>
-          <button type="submit" class="btn btn--block">Ön Değerlendirmeye Geç →</button>
-          <ul>
-            <li>Güncel resmi veriler ve yasal süreler</li>
-            <li>Görüşmeye gelirken gerekli belgeler listesi</li>
-            <li>4 adımda WhatsApp üzerinden doğrudan ön değerlendirme</li>
-          </ul>
-        </form>
+        <div class="hero__visual" aria-hidden="true"><canvas id="scene3d"></canvas></div>
       </div>
     </section>
+
+    <!-- ===== Hızlı Yönlendirme Çubuğu ===== -->
+    <div class="container quickbar-wrap">
+      <form class="quickbar" id="quick-form" aria-label="Hızlı ön değerlendirme seçimi">
+        <div class="quickbar__title">
+          <span class="quick__badge">Hızlı Yönlendirme</span>
+          <strong>Hangi konuda destek arıyorsunuz?</strong>
+          <small>Kritik süreleri, gerekli belgeleri görün; 4 adımda ön değerlendirme talebi oluşturun.</small>
+        </div>
+        <select required aria-label="Hukuki konu seçin">
+          <option value="">Konu seçin…</option>
+          <option value="bosanma-ve-aile-hukuku">Boşanma / Velayet / Nafaka</option>
+          <option value="ceza-hukuku">Ceza Soruşturması / Kovuşturma</option>
+          <option value="icra-ve-iflas-hukuku">İcra Takibi / Haciz / Ödeme Emri</option>
+          <option value="ortakligin-giderilmesi-izale-i-suyu">Hisseli Tapu / İzale-i Şuyu</option>
+          <option value="miras-hukuku">Miras / Veraset / Mirasın Reddi</option>
+          <option value="kurumsal-hukuki-danismanlik">Şirket / Sözleşme / Ticari Alacak</option>
+          <option value="sigorta-hukuku">Sigorta / Trafik Kazası / Değer Kaybı</option>
+          <option value="is-hukuku">İş Hukuku / Kıdem · İhbar · İşe İade</option>
+          <option value="kira-hukuku">Kira / Tahliye / Kira Tespiti</option>
+        </select>
+        <button type="submit" class="btn">Ön Değerlendirmeye Geç →</button>
+      </form>
+    </div>
 
     <!-- ===== Güven Şeridi ===== -->
     <section class="trust-bar" aria-label="Hizmet ilkeleri">

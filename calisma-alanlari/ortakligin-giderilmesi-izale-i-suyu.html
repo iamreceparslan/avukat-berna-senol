@@ -22,6 +22,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+  <script type="module" src="../assets/js/scene3d.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Ortaklığın Giderilmesi (İzale-i Şuyu) ve Gayrimenkul", "serviceType": "İzale-i Şuyu & Gayrimenkul", "url": "https://iamreceparslan.github.io/avukat-berna-senol/calisma-alanlari/ortakligin-giderilmesi-izale-i-suyu.html", "description": "Hisseli tapularda ortaklığın giderilmesi, zorunlu arabuluculuk, muhdesatın aidiyeti, tapu iptal-tescil ve ecrimisil davaları için bilgilendirme ve ön değerlendirme.", "areaServed": "Ankara", "provider": {"@id": "https://iamreceparslan.github.io/avukat-berna-senol/#hukuk-burosu"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": "https://iamreceparslan.github.io/avukat-berna-senol/"}, {"@type": "ListItem", "position": 2, "name": "Çalışma Alanları", "item": "https://iamreceparslan.github.io/avukat-berna-senol/#calisma-alanlari"}, {"@type": "ListItem", "position": 3, "name": "İzale-i Şuyu & Gayrimenkul", "item": "https://iamreceparslan.github.io/avukat-berna-senol/calisma-alanlari/ortakligin-giderilmesi-izale-i-suyu.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Hisseli tapu tek başına satılabilir mi?", "acceptedAnswer": {"@type": "Answer", "text": "Paydaş kendi payını satabilir; ancak diğer paydaşların önalım (şufa) hakkı doğabilir. Taşınmazın tamamının satışı için anlaşma veya ortaklığın giderilmesi davası gerekir."}}, {"@type": "Question", "name": "Zorunlu arabuluculuğa başvurmadan dava açılabilir mi?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır. 1 Eylül 2023 itibarıyla ortaklığın giderilmesi davalarında arabuluculuğa başvuru dava şartıdır."}}, {"@type": "Question", "name": "Muhdesat davası açmazsam ne olur?", "acceptedAnswer": {"@type": "Answer", "text": "Taşınmaz üzerindeki bina veya ağaçların değeri tüm paydaşlar arasında pay oranında paylaştırılır. Yapıyı siz yaptıysanız hak kaybı yaşamamak için muhdesat tespiti önem taşır."}}]}]}</script>
 </head>
 <body class="area-page">
@@ -57,6 +59,7 @@
 
   <main>
     <section class="area-hero">
+      <div class="hero__visual area-hero__visual" aria-hidden="true"><canvas id="scene3d"></canvas></div>
       <div class="container">
         <nav class="crumbs" aria-label="Sayfa yolu"><a href="../index.html">Ana Sayfa</a> / <a href="../index.html#calisma-alanlari">Çalışma Alanları</a> / <span>İzale-i Şuyu &amp; Gayrimenkul</span></nav>
         <p class="eyebrow eyebrow--light">Çalışma Alanı</p>
@@ -221,7 +224,7 @@
         <a href="is-hukuku.html">İş Hukuku</a>
         <a href="kira-hukuku.html">Kira Hukuku</a>
       </nav>
-      <p class="footer__legal">Bu sayfadaki bilgiler genel bilgilendirme amaçlıdır; hukuki görüş veya reklam niteliği taşımaz. Mevzuat ve süreler değişebilir; somut uyuşmazlıklar için bir avukattan görüş alınız. Son güncelleme: 15.12.2026</p>
+      <p class="footer__legal">Bu sayfadaki bilgiler genel bilgilendirme amaçlıdır; hukuki görüş veya reklam niteliği taşımaz. Mevzuat ve süreler değişebilir; somut uyuşmazlıklar için bir avukattan görüş alınız. Son güncelleme: 17.12.2026</p>
       <p class="footer__copy">© <span id="year">2026</span> Av. Berna Şenol</p>
     </div>
   </footer>
